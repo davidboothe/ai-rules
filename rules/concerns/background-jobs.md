@@ -15,12 +15,22 @@ Applies to: enqueueing and processing background work. Builds on `core/architect
 | --- | --- |
 | Job definitions: name constant, payload schema, retry options | `packages/core/src/jobs`, one file per job |
 | `JobQueue` port | `packages/core`, next to the use cases that enqueue |
-| Queue adapter: the only code that imports the queue library | `packages/db/src/queue` |
+| Queue adapter: the only code that imports the queue library | `packages/queue` |
 | Handlers | `apps/worker`, one file per job |
 
-- `createDataAccess` (see `concerns/data-access.md`) returns the adapter as `jobs`: `jobs.queue` implements `JobQueue`, and `jobs.work(definition, handler)` registers a handler. `close` stops it. Apps never construct the queue client.
-- The adapter is in `packages/db` because the web app and the worker both need it and apps cannot import each other, and because only that package can enqueue inside a database transaction.
-- `unitOfWork.run` passes its callback a `JobQueue` bound to the same transaction as the repositories. When a write and an enqueue must succeed or fail together, enqueue through that one. If the queue cannot join a database transaction, say so; do not present two separate commits as atomic.
+- `packages/queue` exports one function, `createJobQueue(config)`. Each app's composition root calls it once. It returns `queue` (implements `JobQueue`), `work(definition, handler)` to register a handler, and `close`. Nothing it returns exposes the queue client.
+- The queue has its own package because queueing and data access are separate responsibilities, and so the queue library can be replaced without touching `packages/db`. `packages/queue` and `packages/db` never import each other.
+- Only `packages/queue` lists the queue library in its `package.json`, and lint bans importing it anywhere else, the same way the ORM is confined to `packages/db`.
+
+## Writes and enqueues
+
+The queue is not part of the database transaction, even when it stores its jobs in the same database.
+
+- Enqueue after the write has committed, never inside `unitOfWork.run`. A job enqueued before the commit can run before its data exists, or run for a write that rolled back.
+- If the enqueue fails after the commit, the job is lost. Where that is acceptable (the work can be re-triggered), let the error surface to the caller.
+- Where it is not acceptable, use an outbox: inside the unit of work, save a pending-job record through a repository; the worker reads pending records, enqueues them, and marks them sent. The outbox table and its repository live in `packages/db`.
+- An outbox can enqueue the same job twice. Handlers are idempotent, so that is safe.
+- Never pass a database handle or transaction to `packages/queue` to get atomicity. That exports the handle `concerns/data-access.md` forbids.
 
 ## Job contracts
 

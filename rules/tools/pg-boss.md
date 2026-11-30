@@ -1,13 +1,13 @@
 # pg-boss
 
-Applies to: the queue adapter in `packages/db/src/queue` and the handlers in `apps/worker`. Implements `concerns/background-jobs.md` with pg-boss. Read that file first.
+Applies to: the queue adapter in `packages/queue` and the handlers in `apps/worker`. Implements `concerns/background-jobs.md` with pg-boss. Read that file first.
 Written against: pg-boss 12.40
 
 ## Where pg-boss is allowed
 
-- Only `packages/db/src/queue` imports `pg-boss`, and only `packages/db` lists it in `package.json`. Add `pg-boss` to the restricted imports that lint applies outside `packages/db`.
-- `createDataAccess` constructs and starts the `PgBoss` instance and stops it in `close`. Apps receive `jobs.queue` and `jobs.work` and never see the instance.
-- pg-boss stores jobs in the application's Postgres database, in its own schema. Do not query or modify that schema by hand; go through the pg-boss API.
+- Only `packages/queue` imports `pg-boss`, and only it lists `pg-boss` in `package.json`. Outside it, lint reports the import: `{ regex: '^pg-boss(/|$)', message: 'Queue access goes through @repo/queue.' }` in `no-restricted-imports` patterns.
+- `createJobQueue({ connectionString })` constructs and starts the `PgBoss` instance and stops it in `close`. Apps receive `queue` and `work` and never see the instance.
+- pg-boss opens its own connections and stores jobs in its own schema in the application's Postgres database. `packages/queue` does not import `@repo/db` or a database driver. Do not query or modify the pg-boss schema by hand, and do not add it to the ORM schema or migrations.
 
 ## Job definitions
 
@@ -19,7 +19,7 @@ Written against: pg-boss 12.40
 
 - The adapter validates the payload against the schema, then calls `send`.
 - For work that must not be duplicated, send with a `singletonKey` derived from the business identifier.
-- To enqueue inside the unit of work's transaction, pass the transaction to `send`: `boss.send(name, data, { db: fromDrizzle(tx, sql) })`. `fromDrizzle` is exported by `pg-boss`; it has adapters for other query libraries too.
+- Do not pass a transaction to `send` through its `db` option. Enqueue after commit, or use the outbox described in `concerns/background-jobs.md`.
 - Use pg-boss scheduling (`schedule`) for recurring jobs. Do not add a second cron mechanism.
 
 ## Working

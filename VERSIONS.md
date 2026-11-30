@@ -11,7 +11,7 @@ The rule files in `rules/frameworks/` and `rules/tools/` make claims that are on
 | h3 (installed by Nuxt) | `h3` | 1.15.11 | 2026-11-30 | `frameworks/nuxt.md` | github.com/h3js/h3/releases |
 | Vue | `vue` | 3.5.46 | 2026-11-30 | `frameworks/vue.md`, `frameworks/nuxt.md` | github.com/vuejs/core/blob/main/CHANGELOG.md |
 | vue-tsc | `vue-tsc` | 3.3.14 (with TypeScript 6.0.3) | 2026-11-30 | `frameworks/nuxt.md` | github.com/vuejs/language-tools/blob/master/CHANGELOG.md |
-| Drizzle ORM | `drizzle-orm` | 0.45.4 (with `pg` 8.23.1) | 2026-11-30 | `tools/drizzle.md`, `tools/pg-boss.md` | github.com/drizzle-team/drizzle-orm/releases |
+| Drizzle ORM | `drizzle-orm` | 0.45.4 (with `pg` 8.23.1) | 2026-11-30 | `tools/drizzle.md` | github.com/drizzle-team/drizzle-orm/releases |
 | drizzle-kit | `drizzle-kit` | 0.31.11 | 2026-11-30 | `tools/drizzle.md` | github.com/drizzle-team/drizzle-orm/releases |
 | pg-boss | `pg-boss` | 12.40.0 | 2026-11-30 | `tools/pg-boss.md` | github.com/timgit/pg-boss/releases |
 | Vitest | `vitest` | 5.1.2 | 2026-11-30 | `tools/vitest.md` | github.com/vitest-dev/vitest/releases |
@@ -33,7 +33,7 @@ The release-note locations are from memory and were not opened; correct any that
 | `vue-tsc` | `checkUnknownComponents` defaulting to `false` and reporting an unimported component when `true` |
 | `drizzle-orm` | The members of `ReadDb` and the shape of what `db.with()` returns; `db.transaction` |
 | `drizzle-kit` | `generate` prompting interactively on a possible rename |
-| `pg-boss` | `perJobResults` and the `completed`/`failed`/`deadletter` statuses; `fromDrizzle`; the `db` option of `send`; queue option names; `batchSize` default; `stop({ graceful })` |
+| `pg-boss` | `perJobResults` and the `completed`/`failed`/`deadletter` statuses; the `db` option of `send` (which the rules forbid); queue option names; `batchSize` default; `stop({ graceful })` |
 | `vitest` | `globals` defaulting to `false`; `test.projects` |
 | `@playwright/test` | `trace` defaulting to `'off'` and the `'retain-on-failure'` value; `--list`, `--grep`, `--grep-invert`, `--pass-with-no-tests` output and exit codes; the `tag` option |
 | `storybook` | `Meta`/`StoryObj` from the framework package; `storybook/test`; `canvas` in the `play` context |

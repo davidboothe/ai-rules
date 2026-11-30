@@ -10,7 +10,8 @@ apps/
   worker/     # delivery: background job processor
 packages/
   core/       # domain + application: entities, use cases, ports
-  db/         # infrastructure: ORM, schema, migrations, repositories, queries, queue adapter
+  db/         # infrastructure: ORM, schema, migrations, repositories, queries
+  queue/      # infrastructure: the job queue adapter
   ui/         # shared presentational components and their stories
   config/     # shared tsconfig, lint, and test presets
 e2e/          # end-to-end tests against the running system
@@ -19,6 +20,7 @@ e2e/          # end-to-end tests against the running system
 - `apps/*` are deployable and thin. Logic that two apps need lives in a package.
 - `packages/core` has no framework, ORM, or HTTP dependency.
 - Apps never import from another app.
+- Infrastructure packages (`db`, `queue`) never import each other. Each implements ports from `core`, and the app's composition root brings them together.
 
 ## Allowed dependencies
 
@@ -27,8 +29,9 @@ e2e/          # end-to-end tests against the running system
 | `packages/config` | nothing internal |
 | `packages/core` | nothing internal |
 | `packages/db` | `core` |
+| `packages/queue` | `core` |
 | `packages/ui` | nothing internal |
-| `apps/*` | `core`, `db`, `ui` |
+| `apps/*` | `core`, `db`, `queue`, `ui` |
 | `e2e` | `core`, `db` |
 
 - Every package may also use `config` as a dev dependency, for its presets only.

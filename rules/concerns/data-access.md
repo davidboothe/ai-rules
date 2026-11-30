@@ -28,7 +28,7 @@ There are two paths, and they are deliberately separate:
 - Do not export anything that takes or returns a handle (a repository factory, a client getter). A caller that holds the handle can write with it without ever importing the ORM, and no lint rule sees that.
 - It is a function, not a module-level instance, so each app and each integration test creates its own with its own configuration.
 - `UnitOfWork` is a port declared in `packages/core`, like the repository ports.
-- A project with background jobs gets one more part, `jobs`, described in `concerns/background-jobs.md`.
+- The job queue is not part of this package or this factory. It has its own package and factory; see `concerns/background-jobs.md`.
 
 ## Writes: repositories
 

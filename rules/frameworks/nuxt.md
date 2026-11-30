@@ -17,7 +17,7 @@ Paths are relative to `apps/web`. The Vue app lives in `app/`; `server/`, `share
 | `shared/` | Plain TypeScript used by both `app/` and `server/`: request and response types and their schemas. |
 | `server/api/`, `server/routes/` | HTTP handlers. Thin adapters only. |
 | `server/middleware/` | Cross-cutting request concerns: session, logging. |
-| `server/composition.ts` | The composition root: calls `createDataAccess` once and builds use cases from `@repo/core`. |
+| `server/composition.ts` | The composition root: calls `createDataAccess` and `createJobQueue` once each and builds use cases from `@repo/core`. |
 | `public/`, `nuxt.config.ts` | Static files served as they are; configuration. |
 
 - Not `apps/web/pages` or `apps/web/components`. If `app/` is missing Nuxt falls back to the Nuxt 3 layout, so a root-level folder is a sign something is wrong. Do not add one.

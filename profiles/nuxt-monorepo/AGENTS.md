@@ -19,7 +19,7 @@ This is a pnpm monorepo: a Nuxt web app, a background worker, and shared package
 | `apps/web/app/components`, `packages/ui`, any `*.vue` or `*.stories.ts` | `ai-rules/frameworks/vue.md`, `ai-rules/domains/web/ui-components.md`, `ai-rules/tools/storybook.md` |
 | `packages/core` | `ai-rules/core/architecture.md`, `ai-rules/core/testing.md` |
 | `packages/db`, or any code that needs data | `ai-rules/concerns/data-access.md`, `ai-rules/tools/drizzle.md` |
-| `apps/worker`, `packages/core/src/jobs`, `packages/db/src/queue`, or any code that enqueues a job | `ai-rules/concerns/background-jobs.md`, `ai-rules/tools/pg-boss.md` |
+| `apps/worker`, `packages/core/src/jobs`, `packages/queue`, or any code that enqueues a job | `ai-rules/concerns/background-jobs.md`, `ai-rules/tools/pg-boss.md` |
 | Any `*.test.ts` | `ai-rules/core/testing.md`, `ai-rules/tools/vitest.md` |
 | `e2e/` | `ai-rules/domains/web/e2e-testing.md`, `ai-rules/tools/playwright.md` |
 
