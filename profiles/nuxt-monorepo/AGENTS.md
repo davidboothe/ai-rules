@@ -45,6 +45,7 @@ Rule files refer to "the tool file for your ORM" (or queue, test runner, e2e run
 | Story tests | `pnpm --filter <package> test:stories` |
 | E2E smoke | `pnpm --filter e2e test:smoke` |
 | E2E regression | `pnpm --filter e2e test:regression` |
+| E2E, both stages | `pnpm --filter e2e test` |
 | E2E stage-tag check | `pnpm --filter e2e test:tags` |
 | Generate a migration | `pnpm --filter @repo/db db:generate` |
 

@@ -92,7 +92,7 @@ Outside `packages/db`, ESLint reports these static imports. Keep the rule in pla
 ```
 
 - The patterns are anchored so local files such as `./utils/pg` are not rejected. `regex` needs ESLint 9 or later.
-- Inside `packages/db`, a matching rule on `src/queries/**` bans importing `../client`.
+- Inside `packages/db`, the same rule on `src/queries/**` uses `{ regex: '(^|/)client(\\.[cm]?[jt]s)?$' }`, which bans the writable client at any depth (`../client`, `../../client`).
 - The rule does not see `import()` or `require`. `concerns/data-access.md` says what covers those.
 
 ## Testing

@@ -11,6 +11,7 @@ Every e2e test belongs to exactly one stage.
 | Smoke | Happy path of each feature the product cannot ship without: sign in, the core create/read flow, checkout | A few minutes total | Every pull request, after every deploy |
 | Regression | Everything else: alternate paths, permissions, validation, edge cases | No fixed budget | Nightly, before releases, after framework or dependency upgrades |
 
+- The stages do not overlap, so the regression stage alone skips every smoke test. Nightly and pre-release runs execute both stages.
 - Regression tests are also tagged by feature area so one area can be run alone.
 - Adding to smoke is a deliberate decision. If the suite outgrows its budget, demote tests to regression.
 

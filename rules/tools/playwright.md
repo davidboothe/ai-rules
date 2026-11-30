@@ -24,7 +24,8 @@ test('creates an invoice', { tag: ['@smoke', '@billing'] }, async ({ page }) => 
 | Run | Command |
 | --- | --- |
 | Smoke | `playwright test --grep @smoke` |
-| Full regression | `playwright test --grep @regression` |
+| Regression stage only | `playwright test --grep @regression` |
+| Both stages | `playwright test` |
 | One area | `playwright test --grep @billing` |
 
 - A test is `@smoke` or `@regression`, never both and never neither. A test with no stage tag is in neither run, so it would silently never execute.

@@ -59,6 +59,7 @@ router="$(printf '%s\n' "$router" | replace "ai-rules/" "$dir/")"
 tmp="$(mktemp -d "$target/.ai-rules-install.XXXXXX")" || die "cannot write to $target"
 trap 'rm -rf "$tmp"' EXIT
 while IFS= read -r f; do
+  check_rel "rule path" "$f"
   [ -f "$root/rules/$f" ] || die "missing rule file: rules/$f"
   mkdir -p "$tmp/rules/$(dirname "$f")"
   cp "$root/rules/$f" "$tmp/rules/$f"
