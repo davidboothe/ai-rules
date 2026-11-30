@@ -1,0 +1,18 @@
+# Nuxt web app in a pnpm monorepo, Postgres with Drizzle, pg-boss worker.
+# One rule file per line, relative to rules/.
+core/working-agreement.md
+core/architecture.md
+core/monorepo.md
+core/testing.md
+domains/web/architecture.md
+domains/web/ui-components.md
+domains/web/e2e-testing.md
+concerns/data-access.md
+concerns/background-jobs.md
+frameworks/vue.md
+frameworks/nuxt.md
+tools/drizzle.md
+tools/pg-boss.md
+tools/vitest.md
+tools/playwright.md
+tools/storybook.md
