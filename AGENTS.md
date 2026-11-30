@@ -14,6 +14,7 @@ This repository is a library of rule files for AI coding agents. Other projects 
 | `profiles/<name>/` | `rules.txt` (the files a kind of project gets) and `AGENTS.md` (the router copied into that project) |
 | `templates/` | Entry files shared by all profiles |
 | `scripts/install.sh` | Copies a profile into a target repository |
+| `VERSIONS.md` | The exact version of each framework and tool the rules were verified against, and how to refresh them. Not copied into projects. |
 
 ## Where a new rule goes
 
@@ -25,6 +26,8 @@ This repository is a library of rule files for AI coding agents. Other projects 
 ## Writing a rule file
 
 - Start with a title, then one `Applies to:` line that says the scope and which files it builds on.
+- In `frameworks/` and `tools/`, the next line is `Written against: <name> <major.minor>`, matching `VERSIONS.md`. The line travels with the file when it is copied.
+- `core/`, `domains/`, and `concerns/` files do not name a specific tool file, because a profile can swap it. Write "the tool file for your ORM, listed in `AGENTS.md`".
 - Write rules as direct instructions. Include the reason when it is not obvious; an agent that knows why applies the rule correctly to cases the file did not list.
 - Be specific enough to check. "Handlers do not import the ORM" can be verified; "keep handlers clean" cannot.
 - Include a short example only where the instruction alone would be ambiguous.
@@ -38,4 +41,5 @@ This repository is a library of rule files for AI coding agents. Other projects 
 
 1. Add it to each profile's `rules.txt` where it belongs.
 2. Add a row to that profile's `AGENTS.md` router so agents know when to read it.
-3. Run `scripts/install.sh <profile> <empty-temp-dir>` and confirm it completes.
+3. If the file makes a claim that depends on a framework or tool version, verify it against that version and add or update its row in `VERSIONS.md` and the file's `Written against:` line.
+4. Run `scripts/install.sh <profile> <empty-temp-dir>` and confirm it completes.

@@ -1,6 +1,7 @@
 # Playwright
 
 Applies to: tests in `e2e/`. Implements `domains/web/e2e-testing.md` with Playwright. Read that file first.
+Written against: Playwright 1.65
 
 ## Layout
 
@@ -26,8 +27,15 @@ test('creates an invoice', { tag: ['@smoke', '@billing'] }, async ({ page }) => 
 | Full regression | `playwright test --grep @regression` |
 | One area | `playwright test --grep @billing` |
 
-- A test is `@smoke` or `@regression`, never both and never neither.
-- Wrap these commands in package scripts; `AGENTS.md` lists them.
+- A test is `@smoke` or `@regression`, never both and never neither. A test with no stage tag is in neither run, so it would silently never execute.
+- A `test:tags` script enforces this and CI runs it. Each of these listings must end with `Total: 0 tests`; the script checks the output, because the exit code is 0 either way.
+
+```bash
+playwright test --list --pass-with-no-tests --grep-invert "@smoke|@regression"     # no stage tag
+playwright test --list --pass-with-no-tests --grep "(?=.*@smoke)(?=.*@regression)"  # both stage tags
+```
+
+- Wrap all of these commands in package scripts; `AGENTS.md` lists them.
 
 ## Locators and waiting
 
@@ -38,11 +46,11 @@ test('creates an invoice', { tag: ['@smoke', '@billing'] }, async ({ page }) => 
 ## State and isolation
 
 - Authenticate once in a setup project and reuse the storage state. Do not sign in through the UI in every test.
-- Seed data through fixtures that call the API or database, and make it unique per test so tests run in parallel.
+- Seed data in fixtures, by the two routes `domains/web/e2e-testing.md` allows, and make it unique per test so tests run in parallel.
 - No test depends on another test having run.
 
 ## Debugging failures
 
 - Read the error and the trace before changing the test. Decide whether the test or the app is wrong.
-- Do not raise timeouts or add retries to hide a failure.
-- Leave trace recording at the configured default (on first retry) rather than turning it on for every run.
+- Do not raise timeouts or add retries to hide a failure. `retries` stays `0`.
+- Set `use.trace` to `'retain-on-failure'` in `playwright.config.ts`. Playwright's own default is `'off'`, and `'on-first-retry'` records nothing when there are no retries, so either would leave no trace to read.

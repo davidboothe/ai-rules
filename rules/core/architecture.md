@@ -11,11 +11,12 @@ Code is organized in layers, and dependencies point inward only.
 | Domain | Entities, value objects, business rules | Nothing |
 | Application | Use cases, ports (interfaces for what a use case needs) | Domain |
 | Infrastructure | Database, queues, email, third-party APIs; implements ports | Application, Domain |
-| Delivery | HTTP handlers, UI, job handlers, CLI | Application (and infrastructure only to wire it up) |
+| Delivery | HTTP handlers, UI, job handlers, CLI | Application; infrastructure's public API, to wire it up in the composition root and to call read-only queries |
 
 - Domain and application code never import a framework, an ORM, or an HTTP library. This keeps the rules of the business testable without any of them.
 - A use case asks for what it needs through a port it owns (`InvoiceRepository`, `Mailer`). Infrastructure implements the port.
-- Wiring happens in one composition root per app. Nothing else calls `new` on infrastructure classes.
+- Wiring happens in one composition root per app. Nothing else constructs infrastructure.
+- Delivery code reads for display through infrastructure's queries without a use case. Every write and every decision goes through a use case. `concerns/data-access.md` explains the two paths.
 
 ## Single responsibility
 
@@ -28,7 +29,7 @@ Code is organized in layers, and dependencies point inward only.
 - Open/closed: add a new implementation of a port instead of adding a branch to an existing one.
 - Liskov: every implementation of a port, including test fakes, honors the same contract. No `throw new Error('not implemented')`.
 - Interface segregation: ports are small and shaped by the use case that needs them, not by what the database can do.
-- Dependency inversion: pass dependencies in as arguments. No module-level singletons, no reaching for globals.
+- Dependency inversion: pass dependencies in as arguments. No module-level singletons outside the composition root, no reaching for globals.
 
 ## Boundaries carry plain data
 
@@ -39,4 +40,4 @@ Code is organized in layers, and dependencies point inward only.
 ## Do not over-build
 
 - Add an abstraction when there is a second implementation or a test needs a seam, not before.
-- Simple reads do not need a use case. See `concerns/data-access.md` for the read path.
+- Reads for display do not need a use case, a port, or a repository method. Add a query (`concerns/data-access.md`).

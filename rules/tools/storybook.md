@@ -1,6 +1,7 @@
 # Storybook
 
 Applies to: component stories. Implements `domains/web/ui-components.md` with Storybook. Read that file first.
+Written against: Storybook 10.6 with the `@storybook/vue3-vite` framework
 
 ## Files
 
@@ -8,6 +9,11 @@ Applies to: component stories. Implements `domains/web/ui-components.md` with St
 - Use Component Story Format 3 with types: a default `meta` export that `satisfies Meta<typeof Component>`, and named `StoryObj` exports.
 
 ```ts
+import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { expect, userEvent } from 'storybook/test'
+import InvoiceTable from './InvoiceTable.vue'
+import { someInvoices } from './invoice.factory'
+
 const meta = { component: InvoiceTable } satisfies Meta<typeof InvoiceTable>
 export default meta
 type Story = StoryObj<typeof meta>
@@ -15,7 +21,16 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = { args: { invoices: someInvoices } }
 export const Empty: Story = { args: { invoices: [] } }
 export const Loading: Story = { args: { invoices: [], loading: true } }
+export const OpensDetail: Story = {
+  args: { invoices: someInvoices },
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open' }))
+    await expect(canvas.getByRole('dialog')).toBeVisible()
+  },
+}
 ```
+
+- Types come from the framework package, test utilities from `storybook/test`. Do not import from `@storybook/vue3` or `@storybook/test`.
 
 ## Stories
 
@@ -27,7 +42,7 @@ export const Loading: Story = { args: { invoices: [], loading: true } }
 
 ## Interaction tests
 
-- Put interaction tests in the story's `play` function, using queries by role and label and explicit assertions.
+- Put interaction tests in the story's `play` function, as above: query `canvas` by role and label, act with `userEvent`, and `await` an explicit `expect`.
 - Stories run as tests in CI. A story that fails to render is a failing test.
 
 ## When changing a component

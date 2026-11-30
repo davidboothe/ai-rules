@@ -14,8 +14,11 @@ This copies the profile's rule files to `ai-rules/` in the target, and adds an `
 
 Options:
 
-- `--dir <name>` — use a different folder name than `ai-rules`.
-- `--swap <old>=<new>` — replace one rule file with another, for example `--swap tools/drizzle.md=tools/prisma.md`.
+- `--dir <name>` — use a different folder than `ai-rules`. A relative path inside the target.
+- `--swap <old>=<new>` — replace one rule file with another, for example `--swap tools/drizzle.md=tools/prisma.md` once you have added that file under `rules/`. The router is updated to match.
+- `--help` — show usage.
+
+The install either completes or leaves the target untouched.
 
 ## How the rules are organized
 
@@ -31,17 +34,21 @@ Concerns state the contract without naming a tool; tool files implement it. That
 
 A profile in `profiles/` is a named combination of these files plus the `AGENTS.md` router for it.
 
+## Versions
+
+Framework and tool rules are written against specific versions: Nuxt 4, Vue 3.5, and the others listed in `VERSIONS.md` with the date each was verified. Each of those rule files also says so on its `Written against:` line. `VERSIONS.md` ends with the procedure for refreshing the rules when a new release comes out; it stays in this repository and is not copied into projects.
+
 ## Profiles
 
 | Profile | For |
 | --- | --- |
-| `nuxt-monorepo` | Nuxt web app and background worker in a pnpm monorepo, Postgres with Drizzle, pg-boss, Vitest, Playwright, Storybook |
+| `nuxt-monorepo` | Nuxt 4 web app and background worker in a pnpm monorepo, Postgres with Drizzle, pg-boss, Vitest, Playwright, Storybook |
 
 ## The opinions, briefly
 
 - Clean architecture and SOLID, with single responsibility applied strictly.
 - Monorepo: thin apps, logic in packages.
-- The ORM is isolated in one package. Writes go through repositories; display reads go through a query layer that has no write methods. Package exports and lint enforce both.
+- The ORM is isolated in one package that exports a single factory and never a database handle. Writes go through repositories; display reads go through a query layer that has no write methods. Package exports, dependency declarations, and lint enforce it.
 - Nuxt auto-imports are off; imports are explicit.
 - Unit tests first, stories for every custom component, and e2e tests split into smoke and regression stages.
 

@@ -21,8 +21,9 @@ A task is done only when all of these hold. The exact commands are in `AGENTS.md
 1. Typecheck passes for every package you touched.
 2. Lint passes with no new suppressions.
 3. Unit tests pass, and new behavior has new tests (see `core/testing.md`).
-4. UI changes have updated stories; user-facing flows have updated e2e tests where one already covers that flow.
-5. You report what you ran and the real result. If something failed or was skipped, say so.
+4. The other test runs that the rule files for the touched paths require also pass: integration tests after a data access or job change, story tests after a component change, the e2e smoke stage after a change to a user-facing flow.
+5. UI changes have updated stories; user-facing flows have updated e2e tests where one already covers that flow.
+6. You report what you ran and the real result. If something failed or was skipped, say so.
 
 ## Tests are not negotiable
 

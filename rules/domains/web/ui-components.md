@@ -1,6 +1,6 @@
 # UI components
 
-Applies to: custom UI components. Builds on `domains/web/architecture.md`. Tool detail is in `tools/storybook.md`.
+Applies to: custom UI components. Builds on `domains/web/architecture.md`. Tool detail is in the tool file for your story tool, listed in `AGENTS.md`.
 
 ## Component design
 

@@ -1,6 +1,6 @@
 # Testing
 
-Applies to: all code. Tool-specific detail is in the `tools/` files.
+Applies to: all code. Tool-specific detail is in the tool file for your test runner, listed in `AGENTS.md`.
 
 ## What to test where
 
@@ -19,7 +19,8 @@ Push each test to the lowest stage that can catch the bug. Most tests are unit t
 - Every use case and every domain rule has unit tests. Cover the happy path, each rule violation, and boundary values.
 - Test behavior through the public API of the module. Do not assert on private functions or call order.
 - Use fakes for ports: a small in-memory implementation of the interface. Reserve mocks and spies for checking that a side effect happened (an email was sent).
-- No network, database, clock, or randomness. Pass the clock and id generator in as dependencies.
+- Each port has one fake, in a file next to the port (`invoice-repository.fake.ts`). The package that owns the port exports its fakes from a `testing` entry in its `exports` (`@repo/core/testing`), so other packages share the fake without a deep import and it stays out of the production entry.
+- No network, database, or randomness. Code never reads the system clock; pass the clock and id generator in as dependencies, and give tests a fixed one.
 - Test files sit next to the code: `create-invoice.ts` and `create-invoice.test.ts`.
 
 ## Integration tests
